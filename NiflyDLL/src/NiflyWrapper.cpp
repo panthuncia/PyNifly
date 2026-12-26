@@ -1256,6 +1256,7 @@ NIFLY_API int getShaderAttrs(void* nifref, void* shaperef, struct BSLSPAttrs* bu
     buf->Spec_Color_B = shader->GetSpecularColor().z;
     buf->Spec_Str = shader->GetSpecularStrength();
     if (bslsp) {
+        buf->Tex_Clamp_Mode = bslsp->textureClampMode;
         buf->Refraction_Str = bslsp->refractionStrength;
         buf->Soft_Lighting = bslsp->softlighting;
         buf->Rim_Light_Power = bslsp->rimlightPower;
