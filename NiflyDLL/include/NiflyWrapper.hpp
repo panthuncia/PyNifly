@@ -268,6 +268,22 @@ struct BSLSPAttrs {
 	float Skin_Tint_Color_B;
 };
 
+/* BSLightingShaderProperty attributes that only some shader types store: hair tint (type 6), multilayer parallax (11), eye (16).
+   A block of another type holds the defaults. */
+struct BSLSPTypeAttrs {
+	float Hair_Tint_Color_R;
+	float Hair_Tint_Color_G;
+	float Hair_Tint_Color_B;
+	float Parallax_Inner_Layer_Thickness;
+	float Parallax_Refraction_Scale;
+	float Parallax_Inner_Layer_Texture_Scale_U;
+	float Parallax_Inner_Layer_Texture_Scale_V;
+	float Parallax_Envmap_Strength;
+	float Eye_Cubemap_Scale;
+	float Eye_Left_Reflection_Center[3];
+	float Eye_Right_Reflection_Center[3];
+};
+
 /* BSEffectShaderProperty Attributes */
 struct BSESPAttrs {
 	uint32_t Shader_Flags_1;
@@ -416,6 +432,7 @@ extern "C" NIFLY_API uint32_t getShaderFlags2(void* nifref, void* shaperef);
 extern "C" NIFLY_API int getShaderTextureSlot(void* nifref, void* shaperef, int slotIndex, char* buf, int buflen);
 extern "C" NIFLY_API uint32_t getShaderType(void* nifref, void* shaperef);
 extern "C" NIFLY_API int getShaderAttrs(void* nifref, void* shaperef, BSLSPAttrs* buf);
+extern "C" NIFLY_API int getLightingShaderTypeAttrs(void* nifref, void* shaperef, BSLSPTypeAttrs* buf);
 extern "C" NIFLY_API const char* getShaderBlockName(void* nifref, void* shaperef);
 extern "C" NIFLY_API int getEffectShaderAttrs(void* nifref, void* shaperef, BSESPAttrs* buf);
 extern "C" NIFLY_API void setShaderName(void* nifref, void* shaperef, char* name);
@@ -425,6 +442,7 @@ extern "C" NIFLY_API void setShaderFlags2(void* nifref, void* shaperef, uint32_t
 extern "C" NIFLY_API void setShaderTextureSlot(void* nifref, void* shaperef, int slotIndex, const char* buf);
 
 extern "C" NIFLY_API void setShaderAttrs(void* nifref, void* shaperef, BSLSPAttrs* buf);
+extern "C" NIFLY_API void setLightingShaderTypeAttrs(void* nifref, void* shaperef, BSLSPTypeAttrs* buf);
 extern "C" NIFLY_API void setEffectShaderAttrs(void* nifref, void* shaperef, BSESPAttrs* buf);
 extern "C" NIFLY_API int getAlphaProperty(void* nifref, void* shaperef, AlphaPropertyBuf* bufptr);
 extern "C" NIFLY_API void setAlphaProperty(void* nifref, void* shaperef, AlphaPropertyBuf* bufptr);

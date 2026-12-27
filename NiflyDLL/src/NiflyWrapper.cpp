@@ -1269,6 +1269,36 @@ NIFLY_API int getShaderAttrs(void* nifref, void* shaperef, struct BSLSPAttrs* bu
     return 0;
 };
 
+NIFLY_API int getLightingShaderTypeAttrs(void* nifref, void* shaperef, struct BSLSPTypeAttrs* buf)
+/*
+    Get the attributes of a BSLightingShaderProperty that only some shader types store
+    Return value: 0 = success, 1 = no shader, or not a BSLightingShaderProperty
+*/
+{
+    NifFile* nif = static_cast<NifFile*>(nifref);
+    NiShape* shape = static_cast<NiShape*>(shaperef);
+
+    BSLightingShaderProperty* bslsp = dynamic_cast<BSLightingShaderProperty*>(nif->GetShader(shape));
+
+    if (!bslsp) return 1;
+
+    buf->Hair_Tint_Color_R = bslsp->hairTintColor[0];
+    buf->Hair_Tint_Color_G = bslsp->hairTintColor[1];
+    buf->Hair_Tint_Color_B = bslsp->hairTintColor[2];
+    buf->Parallax_Inner_Layer_Thickness = bslsp->parallaxInnerLayerThickness;
+    buf->Parallax_Refraction_Scale = bslsp->parallaxRefractionScale;
+    buf->Parallax_Inner_Layer_Texture_Scale_U = bslsp->parallaxInnerLayerTextureScale.u;
+    buf->Parallax_Inner_Layer_Texture_Scale_V = bslsp->parallaxInnerLayerTextureScale.v;
+    buf->Parallax_Envmap_Strength = bslsp->parallaxEnvmapStrength;
+    buf->Eye_Cubemap_Scale = bslsp->eyeCubemapScale;
+    for (int i = 0; i < 3; i++) {
+        buf->Eye_Left_Reflection_Center[i] = bslsp->eyeLeftReflectionCenter[i];
+        buf->Eye_Right_Reflection_Center[i] = bslsp->eyeRightReflectionCenter[i];
+    }
+
+    return 0;
+};
+
 NIFLY_API int getEffectShaderAttrs(void* nifref, void* shaperef, struct BSESPAttrs* buf)
 /*
     Get attributes for a BSEffectShaderProperty
@@ -1446,6 +1476,29 @@ NIFLY_API void setShaderAttrs(void* nifref, void* shaperef, struct BSLSPAttrs* b
         bslsp->skinTintColor[1] = buf->Skin_Tint_Color_G;
         bslsp->skinTintColor[2] = buf->Skin_Tint_Color_B;
     };
+};
+
+NIFLY_API void setLightingShaderTypeAttrs(void* nifref, void* shaperef, struct BSLSPTypeAttrs* buf) {
+    NifFile* nif = static_cast<NifFile*>(nifref);
+    NiShape* shape = static_cast<NiShape*>(shaperef);
+
+    BSLightingShaderProperty* bslsp = dynamic_cast<BSLightingShaderProperty*>(nif->GetShader(shape));
+
+    if (!bslsp) return;
+
+    bslsp->hairTintColor[0] = buf->Hair_Tint_Color_R;
+    bslsp->hairTintColor[1] = buf->Hair_Tint_Color_G;
+    bslsp->hairTintColor[2] = buf->Hair_Tint_Color_B;
+    bslsp->parallaxInnerLayerThickness = buf->Parallax_Inner_Layer_Thickness;
+    bslsp->parallaxRefractionScale = buf->Parallax_Refraction_Scale;
+    bslsp->parallaxInnerLayerTextureScale.u = buf->Parallax_Inner_Layer_Texture_Scale_U;
+    bslsp->parallaxInnerLayerTextureScale.v = buf->Parallax_Inner_Layer_Texture_Scale_V;
+    bslsp->parallaxEnvmapStrength = buf->Parallax_Envmap_Strength;
+    bslsp->eyeCubemapScale = buf->Eye_Cubemap_Scale;
+    for (int i = 0; i < 3; i++) {
+        bslsp->eyeLeftReflectionCenter[i] = buf->Eye_Left_Reflection_Center[i];
+        bslsp->eyeRightReflectionCenter[i] = buf->Eye_Right_Reflection_Center[i];
+    }
 };
 
 NIFLY_API void setEffectShaderAttrs(void* nifref, void* shaperef, struct BSESPAttrs* buf) {
